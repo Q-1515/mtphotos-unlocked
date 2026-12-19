@@ -3,9 +3,15 @@
 MT Photos v1.59.1 订阅校验解锁镜像构建仓库。
 
 - 上游镜像：`mtphotos/mt-photos:1.59.1`
-- 构建产物：`ghcr.io/q-1515/mtphotos-unlocked:1.59.1`
+- 构建产物：`ghcr.io/q-1515/mtphotos-unlocked:1.59.1`（multi-arch：amd64 + arm64）
 - 构建产物：`ghcr.io/q-1515/mtphotos-unlocked:latest`
 - 工作流：`.github/workflows/build.yml`（`build-mtphotos-unlocked`）
+
+## 架构
+
+- `linux/amd64`：基于 `mtphotos/mt-photos:1.59.1`
+- `linux/arm64`：基于 `mtphotos/mt-photos:arm-1.59.1`
+- 两个架构构建完成后，由 `manifest` job 合并为同一个 `:1.59.1` / `:latest` manifest list
 
 ## 原理
 
